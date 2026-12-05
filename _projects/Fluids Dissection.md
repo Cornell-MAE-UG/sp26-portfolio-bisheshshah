@@ -8,11 +8,14 @@ image: /assets/carberator.png
 
 <style>
   main.container {
+    --project-blue: #3a3f58;
+    --project-blue-dark: #292e43;
     max-width: 1100px !important;
     width: 94% !important;
     margin-left: auto;
     margin-right: auto;
     padding: 30px 24px;
+    box-sizing: border-box;
   }
 
   main.container p {
@@ -24,6 +27,7 @@ image: /assets/carberator.png
   main.container h2 {
     margin-top: 36px;
     margin-bottom: 20px;
+    clear: both;
   }
 
   main.container h3 {
@@ -41,9 +45,33 @@ image: /assets/carberator.png
     padding: 10px;
   }
 
+  main.container img[src$="/assets/carberator.png"]:not(.carburetor-main-photo) {
+    display: none;
+  }
+
+  .overview-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px auto 30px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--project-blue, #3a3f58);
+    text-align: center;
+    clear: both;
+  }
+
+  .meta-separator {
+    color: #999999;
+  }
+
   .project-photo {
+    display: block;
     text-align: center;
     margin: 30px auto;
+    clear: both;
   }
 
   .project-photo img {
@@ -53,14 +81,16 @@ image: /assets/carberator.png
     height: auto;
     margin: 0 auto;
     border-radius: 8px;
-    float: none;
+    float: none !important;
   }
 
   .project-photo figcaption {
+    max-width: 750px;
+    margin: 12px auto 0;
     font-size: 14px;
-    color: #777;
-    margin-top: 12px;
+    color: #777777;
     line-height: 1.5;
+    text-align: center;
   }
 
   .video-container {
@@ -71,7 +101,7 @@ image: /assets/carberator.png
     margin: 25px auto;
     overflow: hidden;
     border-radius: 8px;
-    background: #000;
+    background: #000000;
   }
 
   .video-container iframe {
@@ -89,15 +119,17 @@ image: /assets/carberator.png
   .video-link a {
     display: inline-block;
     padding: 12px 24px;
-    background-color: #b31b1b;
+    background-color: var(--project-blue, #3a3f58);
     color: white !important;
     text-decoration: none;
     border-radius: 5px;
     font-weight: bold;
+    transition: background-color 0.2s ease;
   }
 
   .video-link a:hover {
-    background-color: #851414;
+    background-color: var(--project-blue-dark, #292e43);
+    text-decoration: none;
   }
 
   .project-metrics {
@@ -109,7 +141,7 @@ image: /assets/carberator.png
 
   .metric-card {
     border: 1px solid #dddddd;
-    border-top: 4px solid #b31b1b;
+    border-top: 4px solid var(--project-blue, #3a3f58);
     border-radius: 6px;
     padding: 20px 12px;
     text-align: center;
@@ -118,18 +150,50 @@ image: /assets/carberator.png
   .metric-value {
     font-size: 28px;
     font-weight: bold;
-    color: #b31b1b;
+    color: var(--project-blue, #3a3f58);
   }
 
   .metric-label {
     font-size: 14px;
     margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 600px) {
+    main.container {
+      width: 96% !important;
+      padding: 20px 12px;
+    }
+
+    .project-metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric-value {
+      font-size: 24px;
+    }
+
+    .overview-meta {
+      font-size: 14px;
+      gap: 8px;
+    }
+
+    .project-photo img {
+      max-width: 320px;
+    }
   }
 </style>
 
-## Project Overview
+<div class="overview-meta">
+  <span>Cornell University</span>
+  <span class="meta-separator">&bull;</span>
+  <span>MAE 3230</span>
+  <span class="meta-separator">&bull;</span>
+  <span>Fall 2026</span>
+</div>
 
-**Cornell University | MAE 3230 | Fall 2026**
+## Project Overview
 
 Our team conducted a mechanical and fluid-mechanical dissection of a Briggs & Stratton 799866 carburetor from a Troy-Bilt TB280 ES lawn mower equipped with a 190 cc four-stroke internal combustion engine.
 
@@ -141,6 +205,7 @@ The project connected fundamental fluid mechanics principles with practical mech
 
 <figure class="project-photo">
   <img
+    class="carburetor-main-photo"
     src="{{ '/assets/carberator.png' | relative_url }}"
     alt="Briggs and Stratton 799866 carburetor showing the internal airflow passage, butterfly valve, and machined mounting interface"
     width="400"
