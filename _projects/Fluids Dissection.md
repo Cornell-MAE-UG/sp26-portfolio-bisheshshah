@@ -3,7 +3,7 @@ layout: project
 title: Carburetor Reverse Engineering and Fluid Mechanics Analysis
 description: Mechanical disassembly, quantitative fluid mechanics analysis, and engineering design evaluation of a Briggs & Stratton carburetor.
 technologies: Reverse Engineering, Fluid Mechanics, Mechanical Disassembly, Dimensional Analysis, Engineering Design
-image: /carberator.webp
+image: /assets/carberator.png
 ---
 
 <style>
@@ -141,7 +141,7 @@ The project connected fundamental fluid mechanics principles with practical mech
 
 <figure class="project-photo">
   <img
-    src="{{ '/carberator.webp' | relative_url }}"
+    src="{{ '/assets/carberator.png' | relative_url }}"
     alt="Briggs and Stratton 799866 carburetor showing the internal airflow passage, butterfly valve, and machined mounting interface"
     width="400"
   >
