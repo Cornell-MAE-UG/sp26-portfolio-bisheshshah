@@ -47,11 +47,16 @@ permalink: /projects/
 
 <div class="portfolio-gallery">
 
+  {% assign has_mae2210 = false %}
   {% assign has_mae3260 = false %}
 
   {% for project in site.projects %}
 
-    {% if project.url contains 'FA2026-MAE3260' %}
+    {% if project.url contains 'MAE2210' %}
+      {% assign has_mae2210 = true %}
+    {% endif %}
+
+    {% if project.url contains 'MAE3260' %}
       {% assign has_mae3260 = true %}
     {% endif %}
 
@@ -66,6 +71,20 @@ permalink: /projects/
     </div>
 
   {% endfor %}
+
+  {% unless has_mae2210 %}
+
+    <div class="portfolio-item">
+      <a href="{{ '/projects/FA2026-MAE2210/' | relative_url }}">
+        <img
+          src="{{ '/assets/IMG_3164.jpeg' | relative_url }}"
+          alt="Automobile Air-Conditioning System Redesign"
+        />
+        <p>Automobile Air-Conditioning System Redesign</p>
+      </a>
+    </div>
+
+  {% endunless %}
 
   {% unless has_mae3260 %}
 
